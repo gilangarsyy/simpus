@@ -1,0 +1,507 @@
+  :root {
+      --green-dark: #0B3B2E;
+      --green-soft: #145C49;
+      --green-light: #1ABC9C;
+      --white: #ffffff;
+      --text-light: #e8f5f0;
+      --text-lighter: #d1fae5;
+  }
+
+  /* RESET UNTUK STICKY HEADER */
+  html,
+  body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+  }
+
+  body {
+      background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding-top: 80px;
+      /* RUANG UNTUK HEADER STICKY */
+  }
+
+  /* HEADER DENGAN GRADIENT HIJAU - STICKY FIXED */
+  .app-header {
+      background: linear-gradient(90deg, var(--green-dark), var(--green-soft));
+      position: fixed;
+      /* GANTI DARI STICKY KE FIXED */
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1030;
+      width: 100%;
+      padding: 0;
+      height: 80px;
+      /* TINGGI TETAP */
+
+      /* EFEK PEMISAH YANG KUAT */
+      border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 6px 20px rgba(11, 59, 46, 0.25);
+
+      /* Untuk memastikan header tetap di atas konten lain */
+
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      /* Subtle bottom highlight */
+      display: flex;
+      align-items: center;
+  }
+
+  /* Efek scroll shadow - akan muncul saat scroll */
+  .app-header.scrolled {
+      box-shadow: 0 8px 25px rgba(11, 59, 46, 0.35);
+  }
+
+  /* Efek garis highlight hijau muda di bawah header */
+  .app-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-light), #34d399);
+      border-radius: 0 0 3px 3px;
+      z-index: 1;
+  }
+
+  .header-container {
+      width: 100%;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+      background: inherit;
+      /* Warisi gradient dari parent */
+      height: 100%;
+      display: flex;
+      align-items: center;
+  }
+
+  /* LOGO BRAND - PUTIH KARENA BACKGROUND GELAP */
+  .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 100%;
+  }
+
+  .logo-container {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+      /* Border hijau untuk kontras */
+      border: 2px solid var(--green-light);
+
+      /* Tetap di posisi saat fixed */
+      position: relative;
+      z-index: 2;
+  }
+
+  .logo-icon {
+      font-size: 24px;
+      color: var(--green-dark);
+  }
+
+  .brand-text {
+      display: flex;
+      flex-direction: column;
+  }
+
+  .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+      margin: 0;
+      line-height: 1.2;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-lighter);
+      font-weight: 500;
+      margin: 0;
+      opacity: 0.9;
+  }
+
+  /* NAVIGATION - PUTIH TRANSPARAN */
+  .nav-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+  }
+
+  .nav-menu {
+      display: flex;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 2;
+  }
+
+  .nav-item {
+      margin: 0;
+  }
+
+  .nav-link-custom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      position: relative;
+      z-index: 2;
+  }
+
+  .nav-link-custom:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .nav-link-custom.active {
+      background: white;
+      color: var(--green-dark);
+      border-color: var(--green-light);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+      /* Indicator hijau di bawah */
+      position: relative;
+  }
+
+  .nav-link-custom.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 3px;
+      background: var(--green-light);
+      border-radius: 3px;
+      z-index: 3;
+  }
+
+  .nav-link-custom i {
+      font-size: 1rem;
+  }
+
+  /* USER PROFILE - PUTIH TRANSPARAN */
+  .user-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 100%;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 2;
+  }
+
+  .user-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+  }
+
+  .user-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: white;
+      margin: 0;
+      line-height: 1.2;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .user-role {
+      font-size: 0.75rem;
+      color: var(--green-dark);
+      background: white;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-top: 3px;
+      border: 1px solid var(--green-light);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 2;
+  }
+
+  .logout-btn:hover {
+      background: white;
+      color: var(--green-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      border-color: white;
+  }
+
+  /* MOBILE MENU */
+  .mobile-menu-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: white;
+      display: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 2;
+  }
+
+  .mobile-menu-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* MAIN CONTENT */
+  .main-content {
+      padding-top: 24px;
+      min-height: calc(100vh - 80px);
+      position: relative;
+      width: 100%;
+  }
+
+  /* Efek transisi antara header gelap dan konten terang */
+  .main-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), transparent);
+      pointer-events: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 992px) {
+      body {
+          padding-top: 70px;
+          /* Sesuaikan untuk mobile */
+      }
+
+      .app-header {
+          height: 70px;
+      }
+
+      .header-container {
+          padding: 0 16px;
+      }
+
+      .nav-section {
+          display: none;
+      }
+
+      .mobile-menu-btn {
+          display: block;
+      }
+
+      .user-section {
+          padding: 0;
+      }
+
+      .brand-title {
+          font-size: 1.1rem;
+      }
+
+      .logo-container {
+          width: 44px;
+          height: 44px;
+      }
+
+      .logo-icon {
+          font-size: 20px;
+      }
+
+      .nav-menu {
+          background: rgba(255, 255, 255, 0.05);
+          border: none;
+          padding: 0;
+      }
+
+      /* Pastikan header tetap fixed di mobile */
+      .app-header {
+          position: fixed;
+      }
+  }
+
+  @media (max-width: 768px) {
+      body {
+          padding-top: 65px;
+      }
+
+      .app-header {
+          height: 65px;
+      }
+
+      .header-container {
+          padding: 0 12px;
+      }
+
+      .brand-section {
+          gap: 12px;
+      }
+
+      .user-name {
+          font-size: 0.9rem;
+      }
+
+      .logout-btn span {
+          display: none;
+      }
+
+      .logout-btn {
+          padding: 8px;
+      }
+
+      /* Kurangi shadow di mobile */
+      .app-header {
+          box-shadow: 0 4px 12px rgba(11, 59, 46, 0.2);
+      }
+
+      /* Mobile nav yang collapsible */
+      #mobileNav {
+          position: fixed;
+          top: 65px;
+          left: 0;
+          right: 0;
+          background: linear-gradient(90deg, var(--green-dark), var(--green-soft));
+          z-index: 1029;
+          box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .app-header {
+          position: fixed;
+      }
+  }
+
+  @media (max-width: 480px) {
+      body {
+          padding-top: 60px;
+      }
+
+      .app-header {
+          height: 60px;
+      }
+
+      .brand-title {
+          font-size: 1rem;
+      }
+
+      .brand-subtitle {
+          font-size: 0.7rem;
+      }
+
+      .logo-container {
+          width: 40px;
+          height: 40px;
+      }
+  }
+
+  /* ANIMASI HALUS */
+  @keyframes fadeInDown {
+      from {
+          opacity: 0;
+          transform: translateY(-10px);
+      }
+
+      to {
+          opacity: 1;
+          transform: translateY(0);
+      }
+  }
+
+  .app-header {
+      animation: fadeInDown 0.3s ease-out;
+  }
+
+  /* Untuk memastikan konten tidak tertutup header */
+  .container-fluid {
+      width: 100%;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+      /* Untuk anchor links */
+  }
+
+  /* HEADER HALAMAN - STANDAR GLOBAL */
+  .page-top {
+      margin-top: 40px !important;
+
+  }
+
+  /* ===============================
+   FIX MENU TIDAK BISA DIKLIK
+================================ */
+
+  /* Header must always be top & clickable */
+  .app-header {
+      z-index: 9999 !important;
+      pointer-events: auto;
+      will-change: auto !important;
+  }
+
+  /* Decorative layers must not block interaction */
+  .app-header::after {
+      pointer-events: none;
+  }
+
+  /* Ensure navigation is clickable */
+  .nav-menu,
+  .nav-item,
+  .nav-link-custom {
+      pointer-events: auto;
+  }
+
+  /* Content must stay below header */
+  .main-container,
+  .content-wrapper,
+  .main-content {
+      position: relative;
+      z-index: 1;
+  }

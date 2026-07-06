@@ -1,0 +1,124 @@
+========================================================================
+             DOKUMEN PANDUAN LENGKAP PENGGUNAAN SIMPUS SEKBAN
+                     (SISTEM INFORMASI MANAJEMEN PUSKESMAS)
+                          VERSI 2.0 - JANUARI 2026
+========================================================================
+
+SIMPUS SEKBAN adalah platform digital terintegrasi yang mencakup seluruh 
+rantai pelayanan di Puskesmas Sekban, mulai dari pendaftaran hingga 
+penyerahan obat dan pelaporan administrator.
+
+------------------------------------------------------------------------
+I. DAFTAR AKSES & KREDENSIAL (HAK AKSES)
+------------------------------------------------------------------------
+Sistem ini menggunakan Role-Based Access Control (RBAC). 
+Username & Password default untuk pengujian:
+
+NO | UNIT / ROLE       | USERNAME    | PASSWORD    | RUANG LINGKUP
+---|-------------------|-------------|-------------|---------------------
+1  | Administrator     | admin       | admin123    | Seluruh Sistem
+2  | Petugas Loket     | loket       | loket123    | Pendaftaran & Kartu
+3  | Perawat Skrining  | perawat     | perawat123  | Vital Signs
+4  | Poli Umum         | poli_umum   | poli123     | Layanan Medis Dasar
+5  | Poli Gigi         | poli_gigi   | poli123     | Layanan Kesehatan Gigi
+6  | Poli Gizi         | poli_gizi   | poli123     | Konsultasi Gizi
+7  | Poli KIA / KB     | poli_kia    | poli123     | Ibu & Anak
+8  | Poli MTBS         | poli_mtbs   | poli123     | Manajemen Balita Sakit
+9  | Poli Lansia       | poli_lansia | poli123     | Layanan Usia Lanjut
+10 | Poli Imunisasi    | imunisasi   | poli123     | Vaksinasi
+11 | Kasir             | kasir       | kasir123    | Transaksi & Kwitansi
+12 | Apotek            | apotek      | apotek123   | Farmasi & Inventaris
+
+------------------------------------------------------------------------
+II. PANDUAN PENGGUNAAN BERDASARKAN ROLE (STEP-BY-STEP)
+------------------------------------------------------------------------
+
+--- 1. PETUGAS LOKET (PENDAFTARAN) ---
+Langkah 1: Buka menu "Pendaftaran Pasien".
+Langkah 2: Gunakan Pencarian (NIK/Nama) untuk mengecek pasien lama.
+Langkah 3: Jika belum ada, klik "Tambah Pasien Baru", isi data lengkap.
+Langkah 4: Setelah data tersimpan, klik "Buat Kunjungan Baru".
+Langkah 5: Pilih Poliklinik tujuan dan Jenis Penjaminan (Umum/BPJS).
+Langkah 6: Klik "Cetak Kartu" (Sistem menghasilkan QR-Code untuk identitas).
+
+--- 2. PERAWAT SKRINING (VITAL SIGNS) ---
+Langkah 1: Pantau dashboard "Pasien Menunggu Skrining".
+Langkah 2: Klik "Mulai Skrining" pada pasien yang bersangkutan.
+Langkah 3: Lakukan pengukuran dan input: Suhu, TD, Nadi, Berat, Tinggi.
+Langkah 4: Pilih "Hasil Skrining" (Lanjut Poli/Rujuk Internal).
+Langkah 5: Klik "Simpan". Pasien otomatis masuk ke antrian Dokter di Poli.
+
+--- 3. POLI / DOKTER (PEMERIKSAAN MEDIS) ---
+Langkah 1: Masuk ke dashboard Poli masing-masing.
+Langkah 2: Klik "Periksa" pada pasien yang ada di daftar antrian.
+Langkah 3: Tinjau Riwayat Medis pasien (Rekam Medis sebelumnya).
+Langkah 4: Input "Anamnesa" (Keluhan) dan hasil pemeriksaan fisik.
+Langkah 5: Masukkan Diagnosa menggunakan sistem Autocomplete ICD-10.
+Langkah 6: Tambahkan "Tindakan Medis". Biaya akan muncul otomatis dari Master Tarif.
+Langkah 7: Berikan Resep Obat. Sistem akan memvalidasi stok real-time di Apotek.
+Langkah 8: Klik "Selesai Pemeriksaan". Pasien diarahkan ke Kasir.
+
+--- 4. KASIR (ADMINISTRASI PEMBAYARAN) ---
+Langkah 1: Buka dashboard Kasir. Pasien selesai periksa akan muncul otomatis.
+Langkah 2: Klik "Proses Pembayaran".
+Langkah 3: Sistem menampilkan rincian: Biaya Daftar + Konsultasi + Tindakan + Obat.
+Langkah 4: Untuk pasien BPJS, biaya tertentu akan diset menjadi Rp0 otomatis.
+Langkah 5: Masukkan nominal bayar, klik "Bayar & Cetak Kwitansi".
+Langkah 6: Status berubah menjadi LUNAS.
+
+--- 5. APOTEK (FARMASI & PENYERAHAN OBAT) ---
+Langkah 1: Buka dashboard Apotek. Pasien LUNAS akan muncul di daftar antrian.
+Langkah 2: Klik "Proses Resep" untuk melihat detail obat yang diberikan Dokter.
+Langkah 3: Siapkan obat sesuai rincian.
+Langkah 4: Klik "Panggil Suara" (Mengaktifkan TTS untuk memanggil pasien ke jendela apotek).
+Langkah 5: Klik "Serahkan Obat". Stok di gudang database akan berkurang otomatis.
+
+--- 6. ADMINISTRATOR (MANAJEMEN SISTEM) ---
+A. MASTER TARIF: 
+   - Menu [Master Data] > [Tarif Tindakan].
+   - Digunakan untuk mengatur biaya setiap tindakan medis dan status klaim BPJS.
+B. ACTIVITY LOGS (AUDIT TRAIL):
+   - Menu [Sistem] > [Audit Log].
+   - Mencatat aktivitas user (siapa, kapan, di mana, melakukan apa).
+C. PELAPORAN:
+   - Export data kunjungan harian, mingguan, atau bulanan ke format Excel/PDF.
+
+------------------------------------------------------------------------
+III. PENJELASAN FITUR UNGGULAN
+------------------------------------------------------------------------
+
+1. INTEGRASI ICD-10:
+   Dokter tidak perlu mengetik diagnosa manual. Cukup ketik kode (misal: A01) 
+   atau nama penyakit, sistem akan menampilkan standar diagnosa dunia.
+
+2. REAL-TIME QUEUE AUDIO (TTS):
+   Sistem memanggil nomor antrian menggunakan suara bahasa Indonesia dari 
+   browser. Pastikan Volume Speaker aktif.
+
+3. VALIDASI STOK FARMASI:
+   Sistem mencegah dokter memberikan obat yang stoknya habis di gudang 
+   Puskesmas guna menghindari komplain pasien.
+
+4. AUTOMATED MASTER FEES:
+   Seluruh tagihan dihitung secara otomatis oleh sistem tanpa input manual 
+   di Kasir, meminimalisir kesalahan hitung (human error).
+
+------------------------------------------------------------------------
+IV. TROUBLESHOOTING & MAINTENANCE
+------------------------------------------------------------------------
+
+Q: Suara antrian tidak keluar?
+A: Pastikan browser tidak dibisukan (muted) dan speaker aktif. Klik area 
+   mana saja di layar monitor untuk memberikan izin suara pada browser.
+
+Q: Lupa Password?
+A: Mintalah Administrator untuk mereset password Anda melalui menu 
+   "Manajemen User".
+
+Q: Pasien tidak muncul di Kasir?
+A: Pastikan Dokter sudah menekan tombol "Simpan/Selesai Pemeriksaan" 
+   di modul Poli.
+
+Dibuat dengan dedikasi untuk efisiensi layanan Puskesmas Sekban.
+Team Pengembang SIMPUS - 2026.
+========================================================================

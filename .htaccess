@@ -1,0 +1,4 @@
+Options -Indexes
+
+# Default entry point when directory is accessed directly.
+DirectoryIndex index.php
